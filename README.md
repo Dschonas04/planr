@@ -16,6 +16,22 @@ Der Editor läuft vollständig im Browser. Dazu kommt ein schlanker Go-Server
 mit Konten, der Projekte speichert, sie über Links teilbar macht und
 Grundrisse als SVG, PNG und DXF ausliefert, ohne Datenbank.
 
+![Planr in einer halben Minute: Erdgeschoss des Beispielhauses, Dachgeschoss mit Schräglinien, das Haus in 3D drehen und die Flächenberechnung](docs/bilder/rundgang.gif)
+
+*Eine halbe Minute mit dem Beispielhaus: Erdgeschoss, Dachgeschoss mit den
+Linien für 1 m und 2 m lichte Höhe, das ganze Haus in 3D und die
+Wohnfläche nach WoFlV.*
+
+| Erdgeschoss | Dachgeschoss | In 3D |
+| --- | --- | --- |
+| ![Grundriss des Erdgeschosses mit Maßketten, Öffnungen, Raumstempeln und Treppe](docs/bilder/grundriss.png) | ![Dachgeschoss mit Linien für lichte Höhe unter der Schräge](docs/bilder/dachgeschoss.png) | ![Das Haus mit Satteldach in der 3D-Ansicht](docs/bilder/3d.png) |
+| Maßketten, Rohbaumaße an jeder Öffnung, Raumstempel. | Schräglinien bei 1,00 m und 2,00 m lichter Höhe. | Beide Geschosse mit Decken, Treppe und Dach. |
+
+| Flächenberechnung |
+| --- |
+| ![Tabelle der Wohnfläche nach WoFlV je Raum mit Anteilen unter der Dachschräge](docs/bilder/flaechen.png) |
+| Wohnfläche nach WoFlV je Raum, unter Schrägen voll, halb oder gar nicht, als CSV und im PDF. |
+
 ## Inhalt
 
 - [Häuser planen (ab 2.0)](#häuser-planen-ab-20)
