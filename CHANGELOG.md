@@ -2,6 +2,9 @@
 
 ## Unveröffentlicht
 
+### Geändert
+- Farben wie Nexora: Grauweiß statt Sand, Blau statt Orange als Akzent, auch auf der Zeichenfläche.
+
 ## 2.1.0: 2026-11-16
 
 ### Neu

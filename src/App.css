@@ -1,15 +1,16 @@
 :root {
-  --bg: #eceae4;
+  /* Farbtafel wie Nexora: Grauweiß, ruhige Linien, Blau als Akzent. */
+  --bg: #f7f7f6;
   --panel: #ffffff;
-  --panel-2: #f7f5f1;
-  --line: #dcd7cc;
-  --text: #23282c;
-  --muted: #6f7a83;
-  --accent: #c2410c;
-  --accent-soft: #fdece3;
-  --danger: #b91c1c;
-  --radius: 8px;
-  --shadow: 0 1px 2px rgba(20, 24, 28, 0.08), 0 4px 14px rgba(20, 24, 28, 0.05);
+  --panel-2: #f1f1ef;
+  --line: #e2e2df;
+  --text: #37352f;
+  --muted: #86847f;
+  --accent: #1b6ec2;
+  --accent-soft: #e7f0fb;
+  --danger: #c0392b;
+  --radius: 6px;
+  --shadow: 0 1px 2px rgba(15, 15, 15, 0.04);
 }
 
 * {
@@ -24,7 +25,7 @@ body,
 }
 
 body {
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
   font-size: 14px;
   color: var(--text);
   background: var(--bg);
@@ -89,16 +90,16 @@ body {
 
 .btn:hover {
   background: var(--panel-2);
-  border-color: #c8c1b3;
+  border-color: #d3d3cf;
 }
 
 .btn.danger {
   color: var(--danger);
-  border-color: #e9c9c9;
+  border-color: #f0c4bf;
 }
 
 .btn.danger:hover {
-  background: #fdeaea;
+  background: #fdecea;
 }
 
 /* --- Werkzeugleiste --- */
@@ -136,12 +137,12 @@ body {
 }
 
 .tool:hover:not(:disabled) {
-  background: #ebe7df;
+  background: #e7e7e4;
 }
 
 .tool.active {
   background: var(--accent-soft);
-  border-color: #f0c5ab;
+  border-color: #b9d3ef;
   color: var(--accent);
   font-weight: 600;
 }
@@ -210,7 +211,7 @@ body {
   position: relative;
   min-width: 0;
   min-height: 0;
-  background: #f5f3ee;
+  background: #f7f7f6;
 }
 
 .plan-canvas,
@@ -283,7 +284,7 @@ body {
 
 .catalog-head.open {
   background: var(--accent-soft);
-  border-color: #f0c5ab;
+  border-color: #b9d3ef;
 }
 
 .catalog-head .count {
@@ -319,7 +320,7 @@ body {
 
 .catalog-item.active {
   background: var(--accent-soft);
-  border-color: #f0c5ab;
+  border-color: #b9d3ef;
 }
 
 .swatch {
@@ -457,7 +458,7 @@ body {
   left: 50%;
   bottom: 52px;
   transform: translateX(-50%);
-  background: #23282c;
+  background: #37352f;
   color: #fff;
   padding: 9px 16px;
   border-radius: var(--radius);
@@ -466,7 +467,7 @@ body {
 }
 
 .toast.warn {
-  background: #92400e;
+  background: #8a5a0b;
 }
 
 .toast.error {
@@ -493,12 +494,12 @@ body {
   --surface: var(--panel);
   --border: var(--line);
   --text2: var(--muted);
-  --text3: #9aa3aa;
+  --text3: #9b9a97;
   --hover: var(--panel-2);
   --canvas: #ffffff;
   --radius-sm: 6px;
   --shadow-md: var(--shadow);
-  --shadow-lg: 0 10px 30px rgba(20, 24, 28, 0.16);
+  --shadow-lg: 0 10px 30px rgba(15, 15, 15, 0.18);
   --active-bg: var(--accent-soft);
 }
 .board-backdrop {
@@ -882,7 +883,7 @@ body.nur-lesen .a-btn[title="Alles löschen"] { display: none; }
 .projekt-titel { flex: 1; display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--muted); font-size: 13px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .speicherstand { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--panel-2); color: var(--muted); }
 .speicherstand.gespeichert { color: #15803d; background: #e8f5ec; }
-.speicherstand.fehler { color: var(--danger); background: #fdecec; }
+.speicherstand.fehler { color: var(--danger); background: #fdecea; }
 .projekt-dialog { width: min(640px, calc(100vw - 32px)); }
 .projekt-aktionen { display: flex; flex-wrap: wrap; gap: 8px; }
 .projekt-aktionen button:not(.knopf-primaer) {
@@ -1020,7 +1021,7 @@ body.nur-lesen .a-btn[title="Alles löschen"] { display: none; }
   color: #fff;
 }
 .geschoss.active em {
-  color: #ffe8dc;
+  color: rgba(255, 255, 255, 0.8);
 }
 .geschoss-neu {
   position: relative;
