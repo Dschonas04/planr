@@ -420,7 +420,7 @@ func (s *server) ssoAnmelden(w http.ResponseWriter, r *http.Request, n SSONutzer
 	}
 	// Neue Konten nur, wenn sich ohnehin jeder registrieren darf oder die
 	// SSO-Einstellung eine Freigabeliste hat; sonst nur bestehende Konten.
-	k := s.sso.konfig()
+	k := s.sso.Konfig()
 	anlegen := s.cfg.registrierungOffen || strings.TrimSpace(k.Erlaubt) != ""
 	konto, neu, err := s.konten.SSOKonto(n.Email, n.Name, k.Aussteller+"|"+n.Kennung, s.cfg.registrierungOffen, anlegen)
 	if err != nil {
