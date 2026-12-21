@@ -2,6 +2,7 @@
 
 ## Unveröffentlicht
 
+- SSO: eigene Keks-Namen je App. Apps auf demselben Host überschrieben sich Sitzung und Rückweg, die Anmeldung endete mit „Die Anmeldung ist abgelaufen“. Einmal neu anmelden nötig.
 - Sicherheit: Wird SSO abgeschaltet, gilt keine bestehende SSO-Sitzung mehr.
 ### Geändert
 - Farben wie Nexora: Grauweiß statt Sand, Blau statt Orange als Akzent, auch auf der Zeichenfläche.
