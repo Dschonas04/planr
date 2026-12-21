@@ -2,6 +2,7 @@
 
 ## Unveröffentlicht
 
+- SSO: eigene Keks-Namen je App. Apps auf demselben Host überschrieben sich Sitzung und Rückweg, die Anmeldung endete mit „Die Anmeldung ist abgelaufen“. Einmal neu anmelden nötig.
 ## 2.1.0: 2026-11-16
 
 ### Neu
