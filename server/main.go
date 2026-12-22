@@ -24,6 +24,8 @@ import (
 	"strings"
 	"syscall"
 	"time"
+
+	"github.com/Dschonas04/baukasten/sso"
 )
 
 // version wird beim Bauen gesetzt: -ldflags "-X main.version=1.0.0".
@@ -72,7 +74,7 @@ type server struct {
 	konten        *Konten
 	apiBremse     *Bremse
 	anmeldeBremse *Bremse
-	sso           *SSO
+	sso           *sso.SSO
 }
 
 func logf(format string, args ...any) { log.Printf(format, args...) }
@@ -95,7 +97,7 @@ func neuerServer(cfg config) (*server, error) {
 	}
 	// SSO richtet ein Administrator unter „Konto → Anmeldung (SSO)“ ein;
 	// PLANR_SSO_AUS=1 schaltet es im Notfall ab.
-	s.sso = NeuesSSO("Planr", filepath.Join(cfg.daten, "sso.json"), "PLANR_SSO_AUS")
+	s.sso = sso.NeuesSSO("Planr", filepath.Join(cfg.daten, "sso.json"), "PLANR_SSO_AUS")
 	s.sso.Sperre = false
 	s.sso.Anmelden = s.ssoAnmelden
 	return s, nil

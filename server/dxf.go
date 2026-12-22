@@ -27,8 +27,7 @@ import (
 const mmPerCm = 10.0
 
 type dxfWriter struct {
-	b   strings.Builder
-	err error
+	b strings.Builder
 }
 
 // pair schreibt ein DXF-Gruppenpaar: Code in einer Zeile, Wert in der naechsten.
