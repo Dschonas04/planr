@@ -30,7 +30,7 @@ import {
 import { clipByClearHeight, roofPlanePolygons, wallBands, wallOutline } from '../model/building.ts';
 
 export const COLORS = {
-  bg: '#f7f7f6',
+  bg: '#f3f7fb',
   paper: '#ffffff',
   grid: '#e6e6e3',
   gridMajor: '#d6d6d2',
@@ -42,7 +42,7 @@ export const COLORS = {
   furnitureLine: '#4a4a4a',
   selection: '#1b6ec2',
   dimension: '#33414d',
-  opening: '#f7f7f6',
+  opening: '#f3f7fb',
   openingLine: '#1f2427',
   draft: '#1b6ec2',
   underlay: 'rgba(60, 70, 80, 0.16)',

@@ -2,6 +2,7 @@
 
 ## Unveröffentlicht
 
+- Neues Aussehen: gerade Kanten, blaue statt graue Töne, Beschriftungen ohne Großbuchstaben.
 - SSO: eigene Keks-Namen je App. Apps auf demselben Host überschrieben sich Sitzung und Rückweg, die Anmeldung endete mit „Die Anmeldung ist abgelaufen“. Einmal neu anmelden nötig.
 - Sicherheit: Wird SSO abgeschaltet, gilt keine bestehende SSO-Sitzung mehr.
 ### Geändert
