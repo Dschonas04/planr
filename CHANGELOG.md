@@ -2,7 +2,7 @@
 
 ## Unveröffentlicht
 
-- Neues Aussehen in Schwarz und Weiß: gerade Kanten, neutrale Töne, Beschriftungen ohne Großbuchstaben. Auf der Zeichenfläche bleibt die Auswahl blau, damit sie sich von schwarzen Linien abhebt.
+- Aussehen wie Nexora: warmes Hellgrau, runde Ecken, Akzent schwarz. Auf der Zeichenfläche bleibt die Auswahl blau, damit sie sich von schwarzen Linien abhebt.
 - SSO: eigene Keks-Namen je App. Apps auf demselben Host überschrieben sich Sitzung und Rückweg, die Anmeldung endete mit „Die Anmeldung ist abgelaufen“. Einmal neu anmelden nötig.
 - Sicherheit: Wird SSO abgeschaltet, gilt keine bestehende SSO-Sitzung mehr.
 ### Geändert
