@@ -2,12 +2,12 @@
 
 ## Unterstützte Versionen
 
-Sicherheitskorrekturen gibt es für die jeweils neueste Version 1.x.
+Sicherheitskorrekturen gibt es für die jeweils neueste Version 2.x.
 
 ## Lücke melden
 
-Bitte **kein öffentliches Issue**. Meldungen per E-Mail an
-200050623+Dschonas04@users.noreply.github.com mit Beschreibung, betroffener Version und, wenn möglich:
+Bitte **kein öffentliches Issue**. Meldungen über
+[Sicherheitslücke melden](https://github.com/Dschonas04/planr/security/advisories/new) mit Beschreibung, betroffener Version und, wenn möglich:
 einem Weg, die Lücke nachzuvollziehen. Eine Eingangsbestätigung kommt innerhalb
 von 72 Stunden, eine Einschätzung innerhalb von sieben Tagen.
 
