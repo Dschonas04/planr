@@ -50,62 +50,73 @@ export default function SSOEinstellungen() {
 
   const feld = (name) => ({ value: k[name], onChange: (e) => setK({ ...k, [name]: e.target.value }) });
 
-  if (!stand) return <p className={meldung?.schlecht ? 'board-error' : 'board-hint'}>{meldung?.text ?? 'Wird geladen …'}</p>;
+  if (!stand) return <p className={meldung?.schlecht ? 'fehler' : 'leise-text'}>{meldung?.text ?? 'Wird geladen …'}</p>;
 
   return (
-    <>
-      <p className="board-hint">
+    <section className="abschnitt">
+      <h3>Anmeldung mit SSO</h3>
+      <p className="leise-text">
         Zusätzlich zur Anmeldung mit Passwort. Konten werden über die vom Anbieter bestätigte E-Mail-Adresse
         zugeordnet. Neue Konten entstehen nur bei offener Registrierung oder gesetzter Freigabeliste.
       </p>
-      {stand.notaus && <p className="board-error">Per PLANR_SSO_AUS=1 abgeschaltet.</p>}
-      <form className="konto-form" onSubmit={speichern}>
-        <label style={{ flexDirection: 'row', alignItems: 'center', flexBasis: '100%' }}>
-          <input type="checkbox" checked={k.aktiv} onChange={(e) => setK({ ...k, aktiv: e.target.checked })} />
+      {stand.notaus && <p className="fehler">Per PLANR_SSO_AUS=1 abgeschaltet.</p>}
+      <form className="formular" onSubmit={speichern}>
+        <label className="schalter">
+          <input type="checkbox" role="switch" checked={k.aktiv} onChange={(e) => setK({ ...k, aktiv: e.target.checked })} />
           „Mit SSO anmelden“ anbieten
         </label>
-        <label>
+        <label className="feld">
           Aussteller (Issuer-URL)
           <input {...feld('aussteller')} placeholder="https://vm-debian-docker:8180/realms/homelab" />
         </label>
-        <label>
-          Client-ID
-          <input {...feld('clientId')} placeholder="planr" />
-        </label>
-        <label>
-          Client-Geheimnis
-          <input
-            type="password"
-            autoComplete="new-password"
-            value={geheimnis}
-            onChange={(e) => setGeheimnis(e.target.value)}
-            placeholder={stand.geheimnisDa ? 'gespeichert, leer lassen zum Behalten' : 'leer bei öffentlichem Client'}
-          />
-        </label>
-        <label>
-          Erlaubte Konten
-          <input {...feld('erlaubt')} placeholder="leer = alle; sonst E-Mail oder Nutzername" />
-        </label>
-        <label>
-          Adresse von Planr
-          <input {...feld('adresse')} placeholder="leer = wie aufgerufen" />
-        </label>
-        <p className="board-hint" style={{ flexBasis: '100%' }}>
-          Beim Anbieter als Weiterleitung eintragen: <code>{stand.rueckweg}</code>, nach dem Abmelden:{' '}
-          <code>{stand.abmeldeweg}</code>
-        </p>
-        <button type="submit" className="knopf-primaer">
-          Speichern
-        </button>
-        <button type="button" onClick={testen}>
-          Verbindung testen
-        </button>
+        <div className="feld-reihe">
+          <label className="feld">
+            Client-ID
+            <input {...feld('clientId')} placeholder="planr" />
+          </label>
+          <label className="feld">
+            Client-Geheimnis
+            <input type="password" autoComplete="new-password" value={geheimnis} onChange={(e) => setGeheimnis(e.target.value)} />
+            <span className="feld-hilfe">
+              {stand.geheimnisDa ? 'Gespeichert. Leer lassen, um es zu behalten.' : 'Leer lassen bei einem öffentlichen Client.'}
+            </span>
+          </label>
+          <label className="feld">
+            Erlaubte Konten
+            <input {...feld('erlaubt')} />
+            <span className="feld-hilfe">E-Mail oder Nutzername. Leer erlaubt alle.</span>
+          </label>
+          <label className="feld">
+            Adresse von Planr
+            <input {...feld('adresse')} />
+            <span className="feld-hilfe">Leer nimmt die aufgerufene Adresse.</span>
+          </label>
+        </div>
+        <div className="knopfgruppe">
+          <button type="submit" className="knopf primaer">
+            Speichern
+          </button>
+          <button type="button" className="knopf" onClick={testen}>
+            Verbindung testen
+          </button>
+        </div>
+        {meldung && (
+          <p role="status" className={meldung.schlecht ? 'fehler' : 'hinweis'}>
+            {meldung.text}
+          </p>
+        )}
       </form>
-      {meldung && (
-        <p role="status" className={meldung.schlecht ? 'board-error' : 'board-hint'}>
-          {meldung.text}
-        </p>
-      )}
-    </>
+      <h3>Beim Anbieter eintragen</h3>
+      <dl className="angaben">
+        <dt>Weiterleitung</dt>
+        <dd>
+          <code>{stand.rueckweg}</code>
+        </dd>
+        <dt>Nach dem Abmelden</dt>
+        <dd>
+          <code>{stand.abmeldeweg}</code>
+        </dd>
+      </dl>
+    </section>
   );
 }

@@ -163,11 +163,11 @@ export default function Toolbar() {
       </div>
 
       <div className="toolbar-group toolbar-right">
-        <div className="segmented">
-          <button type="button" className={!state.view3d ? 'active' : ''} onClick={() => setState({ view3d: false })}>
+        <div className="umschalter">
+          <button type="button" className={!state.view3d ? 'aktiv' : ''} onClick={() => setState({ view3d: false })}>
             2D
           </button>
-          <button type="button" className={state.view3d ? 'active' : ''} onClick={() => setState({ view3d: true })}>
+          <button type="button" className={state.view3d ? 'aktiv' : ''} onClick={() => setState({ view3d: true })}>
             3D
           </button>
         </div>

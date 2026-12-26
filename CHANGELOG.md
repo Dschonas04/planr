@@ -2,6 +2,11 @@
 
 ## Unveröffentlicht
 
+- Leisten, Menüs, Dialoge, Konto- und Verwaltungsseiten nach dem Design-System des Baukastens: gleiche Abstände, Größen und Knöpfe, Kopf mit Titel und Schließen, Formulare mit höchstens 560 px Breite.
+- Konten als Tabelle. „Konto anlegen“ öffnet das Formular erst bei Bedarf.
+- Labels, Zustände und Meldungen sind normaler Text mit einem kleinen farbigen Zeichen davor, ohne farbige Schrift und ohne Blasen.
+- Dunkler Modus nach der Einstellung des Systems. Plan und 3D-Ansicht bleiben hell wie der Ausdruck.
+- Baukasten 0.14.1.
 - Aussehen wie Nexora: warmes Hellgrau, runde Ecken, Akzent schwarz. Auf der Zeichenfläche bleibt die Auswahl blau, damit sie sich von schwarzen Linien abhebt.
 - SSO: eigene Keks-Namen je App. Apps auf demselben Host überschrieben sich Sitzung und Rückweg, die Anmeldung endete mit „Die Anmeldung ist abgelaufen“. Einmal neu anmelden nötig.
 - Sicherheit: Wird SSO abgeschaltet, gilt keine bestehende SSO-Sitzung mehr.

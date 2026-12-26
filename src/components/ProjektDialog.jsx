@@ -3,6 +3,7 @@ import { api } from '../api.js';
 import { bestaetigen, istDesktop, loadDemo, newProject, setState, toast, useStore } from '../store.js';
 import { dateiOeffnen } from '../datei.js';
 import { jetztSpeichern, projektOeffnen, vergessen } from '../sync.js';
+import { IconKreuz } from './icons.jsx';
 
 /**
  * Die Projekte auf dem Server.
@@ -98,23 +99,24 @@ export default function ProjektDialog() {
   }
 
   return (
-    <div className="board-backdrop" onPointerDown={schliessen}>
-      <div className="board-dialog projekt-dialog" onPointerDown={(e) => e.stopPropagation()} role="dialog" aria-label="Projekte">
+    <div className="dialog-grund" onPointerDown={schliessen}>
+      <div className="dialog projekt-dialog" onPointerDown={(e) => e.stopPropagation()} role="dialog" aria-label="Projekte">
         <header>
           <h2>Projekte</h2>
-          <button type="button" className="board-close" onClick={schliessen} title="Schließen">
-            ×
+          <button type="button" className="symbolknopf" onClick={schliessen} title="Schließen" aria-label="Schließen">
+            <IconKreuz />
           </button>
         </header>
 
-        <div className="projekt-aktionen">
+        <div className="knopfgruppe">
           {!aktuell && (
-            <button type="button" className="knopf-primaer" onClick={aktuellesSpeichern}>
+            <button type="button" className="knopf primaer" onClick={aktuellesSpeichern}>
               „{projektName}“ {ablage} speichern
             </button>
           )}
           <button
             type="button"
+            className="knopf"
             onClick={() => {
               newProject();
               setState({ serverProjekt: null, speicherstand: null });
@@ -126,6 +128,7 @@ export default function ProjektDialog() {
           </button>
           <button
             type="button"
+            className="knopf"
             onClick={() => {
               loadDemo();
               setState({ serverProjekt: null, speicherstand: null });
@@ -135,34 +138,34 @@ export default function ProjektDialog() {
           >
             Beispielhaus
           </button>
-          <button type="button" onClick={importieren}>
+          <button type="button" className="knopf" onClick={importieren}>
             .planr importieren
           </button>
         </div>
 
-        {fehler && <p className="board-error">{fehler}</p>}
-        {liste === null && !fehler && <p className="board-hint">Lädt …</p>}
+        {fehler && <p className="fehler" role="alert">{fehler}</p>}
+        {liste === null && !fehler && <p className="leise-text">Lädt …</p>}
 
-        {liste && (
-          <ul className="projekt-liste">
+        {liste && !liste.length && <p className="leer">Noch keine Projekte {ablage}.</p>}
+        {liste?.length > 0 && (
+          <ul className="liste">
             {liste.map((p) => (
-              <li key={p.id} className={aktuell?.id === p.id ? 'current' : ''}>
-                <button type="button" className="projekt-oeffnen" onClick={() => oeffnen(p)}>
+              <li key={p.id} className={aktuell?.id === p.id ? 'aktuell' : ''}>
+                <button type="button" className="liste-oeffnen" onClick={() => oeffnen(p)}>
                   <strong>{p.name}</strong>
-                  <span>
+                  <span className="liste-angaben">
                     {p.rooms} {p.rooms === 1 ? 'Raum' : 'Räume'} · {flaeche(p.areaCm2)} · {datum(p.updatedAt)}
                     {p.geteilt ? ' · geteilt' : ''}
                     {!p.eigen && p.besitzer ? ` · gehört ${p.besitzer}` : ''}
                   </span>
                 </button>
-                <span className="board-actions">
-                  <button type="button" className="danger" onClick={() => loeschen(p)}>
+                <span className="liste-aktionen">
+                  <button type="button" className="knopf leise klein gefahr" onClick={() => loeschen(p)}>
                     Löschen
                   </button>
                 </span>
               </li>
             ))}
-            {!liste.length && <li className="board-empty">Noch keine Projekte {ablage}.</li>}
           </ul>
         )}
       </div>

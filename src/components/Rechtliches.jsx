@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api.js';
 import { setState, useStore } from '../store.js';
+import { IconKreuz } from './icons.jsx';
 
 /**
  * Impressum und Datenschutzerklärung.
@@ -29,18 +30,18 @@ export default function Rechtliches() {
   const schliessen = () => setState({ rechtlichesOffen: null });
 
   return (
-    <div className="board-backdrop" onPointerDown={schliessen}>
-      <div className="board-dialog rechts-dialog" onPointerDown={(e) => e.stopPropagation()} role="dialog" aria-label={TITEL[offen]}>
+    <div className="dialog-grund" onPointerDown={schliessen}>
+      <div className="dialog breit" onPointerDown={(e) => e.stopPropagation()} role="dialog" aria-label={TITEL[offen]}>
         <header>
           <h2>{TITEL[offen]}</h2>
-          <button type="button" className="board-close" onClick={schliessen} title="Schließen">
-            ×
+          <button type="button" className="symbolknopf" onClick={schliessen} title="Schließen" aria-label="Schließen">
+            <IconKreuz />
           </button>
         </header>
-        {fehler && <p className="board-error">{fehler}</p>}
-        {text === null && !fehler && <p className="board-hint">Lädt …</p>}
+        {fehler && <p className="fehler" role="alert">{fehler}</p>}
+        {text === null && !fehler && <p className="leise-text">Lädt …</p>}
         {text !== null && (
-          <div className="rechts-text">
+          <div className="dialog-inhalt rechts-text">
             {text.trim() ? text : 'Der Betreiber dieser Instanz hat noch kein Impressum hinterlegt.'}
           </div>
         )}

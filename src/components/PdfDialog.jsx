@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { getState, setState, toast, useStore } from '../store.js';
 import { planFits, planPdf } from '../planPdf.js';
 import { dateiSpeichern } from '../datei.js';
+import { IconKreuz } from './icons.jsx';
 
 /** Maßstäbliche Pläne als PDF: Geschosse, Maßstab, Papierformat. */
 export default function PdfDialog() {
@@ -47,12 +48,12 @@ export default function PdfDialog() {
   }
 
   return (
-    <div className="board-backdrop" onPointerDown={schliessen}>
-      <div className="board-dialog" onPointerDown={(e) => e.stopPropagation()} role="dialog" aria-label="Plan als PDF">
+    <div className="dialog-grund" onPointerDown={schliessen}>
+      <div className="dialog" onPointerDown={(e) => e.stopPropagation()} role="dialog" aria-label="Plan als PDF">
         <header>
           <h2>Plan als PDF</h2>
-          <button type="button" className="board-close" onClick={schliessen} title="Schließen">
-            ×
+          <button type="button" className="symbolknopf" onClick={schliessen} title="Schließen" aria-label="Schließen">
+            <IconKreuz />
           </button>
         </header>
         <section className="pdf-optionen">
@@ -105,13 +106,13 @@ export default function PdfDialog() {
           </div>
         </section>
         {passt.some((p) => !p) && (
-          <p className="board-error">
+          <p className="hinweis warnung">
             Nicht jedes Geschoss passt im Maßstab 1:{scale} auf {paper}
             {landscape ? ' quer' : ' hoch'}. Größeres Papier oder kleineren Maßstab wählen, sonst wird der Plan am Rand abgeschnitten.
           </p>
         )}
-        <div className="knopfreihe">
-          <button type="button" className="knopf-primaer" disabled={busy || !auswahl.length} onClick={erstellen}>
+        <div className="knopfgruppe rechts">
+          <button type="button" className="knopf primaer" disabled={busy || !auswahl.length} onClick={erstellen}>
             {busy ? 'Erstellt …' : 'PDF erstellen'}
           </button>
         </div>

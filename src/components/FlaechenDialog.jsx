@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { setState, useStore } from '../store.js';
 import { areaSchedule, USAGE_LABEL } from '../model/building.ts';
 import { dateiSpeichern } from '../datei.js';
+import { IconKreuz } from './icons.jsx';
 
 const de = (v) => v.toFixed(2).replace('.', ',');
 
@@ -23,16 +24,16 @@ export default function FlaechenDialog() {
   };
 
   return (
-    <div className="board-backdrop" onPointerDown={schliessen}>
-      <div className="board-dialog flaechen-dialog" onPointerDown={(e) => e.stopPropagation()} role="dialog" aria-label="Flächenberechnung">
+    <div className="dialog-grund" onPointerDown={schliessen}>
+      <div className="dialog flaechen-dialog" onPointerDown={(e) => e.stopPropagation()} role="dialog" aria-label="Flächenberechnung">
         <header>
           <h2>Flächenberechnung nach WoFlV</h2>
-          <button type="button" className="board-close" onClick={schliessen} title="Schließen">
-            ×
+          <button type="button" className="symbolknopf" onClick={schliessen} title="Schließen" aria-label="Schließen">
+            <IconKreuz />
           </button>
         </header>
         <div className="tabelle-rahmen">
-          <table className="flaechen">
+          <table className="tabelle flaechen">
             <thead>
               <tr>
                 <th>Geschoss</th>
@@ -79,14 +80,14 @@ export default function FlaechenDialog() {
             </tfoot>
           </table>
         </div>
-        <p className="board-hint">
+        <p className="leise-text">
           Lichte Maße zwischen den Wandoberflächen. Unter Dachschrägen zählt die Fläche ab 2 m lichter Höhe voll, zwischen 1 und 2 m zur Hälfte, darunter nicht. Balkone und Terrassen zu einem Viertel. Räume ohne Stempel gelten als Wohnraum.
         </p>
-        <div className="knopfreihe">
-          <button type="button" onClick={csv}>
+        <div className="knopfgruppe rechts">
+          <button type="button" className="knopf" onClick={csv}>
             Als CSV (Excel)
           </button>
-          <button type="button" className="knopf-primaer" onClick={() => setState({ flaechenOffen: false, pdfOffen: true })}>
+          <button type="button" className="knopf primaer" onClick={() => setState({ flaechenOffen: false, pdfOffen: true })}>
             Mit den Plänen als PDF
           </button>
         </div>

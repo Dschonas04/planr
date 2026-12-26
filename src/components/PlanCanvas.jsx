@@ -101,7 +101,7 @@ export default function PlanCanvas() {
       {eingabe}
       <button
         type="button"
-        className="einpassen"
+        className="knopf klein einpassen"
         title="Ganzen Plan zeigen (0)"
         onClick={() => {
           const rect = canvasRef.current?.getBoundingClientRect();

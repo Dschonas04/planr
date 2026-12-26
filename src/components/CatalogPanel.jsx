@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { CATALOG, CATEGORIES } from '../model/catalog.ts';
 import { setState, useStore } from '../store.js';
 import { formatLength } from '../model/units.ts';
+import { IconPfeil } from './icons.jsx';
 
 export default function CatalogPanel() {
   const state = useStore();
@@ -39,7 +40,8 @@ export default function CatalogPanel() {
     <aside className="panel catalog">
       <h2>Möbel</h2>
       <input
-        className="search"
+        className="eingabe search"
+        aria-label="Möbel suchen"
         type="search"
         placeholder="Suchen …"
         value={query}
@@ -63,9 +65,11 @@ export default function CatalogPanel() {
               <button
                 type="button"
                 className={`catalog-head ${open ? 'open' : ''}`}
+                aria-expanded={open}
                 onClick={() => setOpenCat(open ? null : cat.id)}
               >
-                <span>{cat.label}</span>
+                <IconPfeil />
+                <span className="catalog-titel">{cat.label}</span>
                 <span className="count">{items.length}</span>
               </button>
               {open && <div className="catalog-list">{items.map(renderItem)}</div>}

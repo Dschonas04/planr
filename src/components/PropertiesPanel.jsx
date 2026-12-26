@@ -114,27 +114,27 @@ function WallProps({ level, wall, levelIndex }) {
             <thead>
               <tr>
                 <th>Schicht {wall.flip ? '(innen → außen)' : '(außen → innen)'}</th>
-                <th>d</th>
-                <th>λ</th>
+                <th className="zahl">d</th>
+                <th className="zahl">λ</th>
               </tr>
             </thead>
             <tbody>
               {type.layers.map((l, i) => (
                 <tr key={i}>
                   <td>{l.label}</td>
-                  <td>{formatArch(l.thicknessCm)}</td>
-                  <td>{de(l.lambda, 3)}</td>
+                  <td className="zahl">{formatArch(l.thicknessCm)}</td>
+                  <td className="zahl">{de(l.lambda, 3)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-          <p className={`uwert ${type.exterior && u > GEG_U_AUSSENWAND ? 'schlecht' : ''}`}>
+          <p className={`hinweis uwert ${type.exterior ? (u > GEG_U_AUSSENWAND ? 'warnung' : 'erfolg') : ''}`}>
             U = {de(u, 3)} W/(m²K)
             {type.exterior && (
               <span>{u <= GEG_U_AUSSENWAND ? ` · GEG-Referenz ${de(GEG_U_AUSSENWAND)} eingehalten` : ` · über GEG-Referenz ${de(GEG_U_AUSSENWAND)}`}</span>
             )}
           </p>
-          <button type="button" className="btn" onClick={() => update({ flip: !wall.flip })}>
+          <button type="button" className="knopf klein" onClick={() => update({ flip: !wall.flip })}>
             Schichtfolge umdrehen
           </button>
         </div>
@@ -168,7 +168,7 @@ function OpeningProps({ opening, levelIndex }) {
         Sturzhöhe {formatArch(opening.sillCm + opening.heightCm)} über OKFF
       </p>
       {opening.type === 'door' && (
-        <button type="button" className="btn" onClick={() => update({ swing: opening.swing === -1 ? 1 : -1 })}>
+        <button type="button" className="knopf klein" onClick={() => update({ swing: opening.swing === -1 ? 1 : -1 })}>
           Aufschlag spiegeln
         </button>
       )}
@@ -254,13 +254,13 @@ function StairProps({ stair, levelIndex, project }) {
         </div>
       </div>
       {c.warnings.length > 0 ? (
-        <ul className="warnungen">
+        <ul className="hinweis warnung warnungen">
           {c.warnings.map((w) => (
             <li key={w}>{w}</li>
           ))}
         </ul>
       ) : (
-        <p className="meta ok">DIN 18065 für Wohngebäude eingehalten.</p>
+        <p className="meta"><span className="pille gut">DIN 18065 für Wohngebäude eingehalten</span></p>
       )}
       <p className="hint">R dreht um 90°. Die Deckenöffnung im Geschoss darüber entsteht automatisch.</p>
     </>
@@ -313,7 +313,7 @@ function RoomProps({ stamp, levelIndex, project }) {
           )}
         </div>
       ) : (
-        <p className="warnungen">Der Stempel liegt in keinem geschlossenen Raum.</p>
+        <p className="hinweis warnung">Der Stempel liegt in keinem geschlossenen Raum.</p>
       )}
     </>
   );
@@ -358,11 +358,11 @@ function ProjectProps({ level, levelIndex, project, settings }) {
           <span>Räume</span>
         </div>
       </div>
-      <div className="knopfreihe">
-        <button type="button" className="btn" onClick={() => setState({ flaechenOffen: true })}>
+      <div className="knopfgruppe">
+        <button type="button" className="knopf klein" onClick={() => setState({ flaechenOffen: true })}>
           Flächenberechnung
         </button>
-        <button type="button" className="btn" onClick={() => setState({ pdfOffen: true })}>
+        <button type="button" className="knopf klein" onClick={() => setState({ pdfOffen: true })}>
           Plan als PDF
         </button>
       </div>
@@ -376,10 +376,10 @@ function ProjectProps({ level, levelIndex, project, settings }) {
         Geschosshöhe {formatArch(storeyHeight(level))} · OKFF {formatLevel(level.elevationCm)} m
       </p>
       {project.levels.length > 1 && (
-        <div className="knopfreihe">
+        <div className="knopfgruppe">
           <button
             type="button"
-            className="btn"
+            className="knopf klein"
             title="Höhenlagen aller Geschosse darüber an diese Geschosshöhe anpassen"
             onClick={() =>
               commit((p) => {
@@ -394,7 +394,7 @@ function ProjectProps({ level, levelIndex, project, settings }) {
           </button>
           <button
             type="button"
-            className="btn danger"
+            className="knopf klein gefahr"
             onClick={() => {
               commit((p) => {
                 const removed = p.levels[levelIndex];
@@ -519,11 +519,11 @@ export default function PropertiesPanel() {
       {sel && body && !state.nurLesen && (
         <div className="prop-actions">
           {sel.kind === 'furniture' && (
-            <button type="button" className="btn" onClick={duplicate}>
+            <button type="button" className="knopf klein" onClick={duplicate}>
               Duplizieren
             </button>
           )}
-          <button type="button" className="btn danger" onClick={removeSelection}>
+          <button type="button" className="knopf klein gefahr" onClick={removeSelection}>
             Löschen
           </button>
         </div>

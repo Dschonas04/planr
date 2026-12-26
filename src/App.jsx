@@ -188,8 +188,8 @@ export default function App() {
       <div className="anmeldung">
         <div className="anmeldung-karte">
           <h1>Link nicht verfügbar</h1>
-          <p className="anmeldung-hinweis">{geteiltFehler} Bitte die Person, die dir den Link gegeben hat, um einen neuen.</p>
-          <button type="button" className="knopf-primaer" onClick={() => { location.hash = ''; location.reload(); }}>
+          <p className="leise-text">{geteiltFehler} Bitte die Person, die dir den Link gegeben hat, um einen neuen.</p>
+          <button type="button" className="knopf primaer" onClick={() => { location.hash = ''; location.reload(); }}>
             Zu Planr
           </button>
         </div>
@@ -199,7 +199,7 @@ export default function App() {
   }
 
   if (!geteiltToken) {
-    if (!state.auth) return <div className="anmeldung"><p className="anmeldung-laedt">Planr lädt …</p></div>;
+    if (!state.auth) return <div className="anmeldung"><p className="leise-text">Planr lädt …</p></div>;
     if (!state.auth.offline && (!kontoId || state.anmeldungNoetig)) {
       return (
         <>
@@ -231,39 +231,39 @@ export default function App() {
             <span className="projekt-name">{state.serverProjekt ? state.serverProjekt.name : state.project.name}</span>
             {!state.serverProjekt && <span className="speicherstand lokal">{desktop ? 'noch nicht gespeichert' : 'nur in diesem Browser'}</span>}
             {state.speicherstand && (
-              <span className={`speicherstand ${state.speicherstand}`}>{SPEICHERSTAND[state.speicherstand]}</span>
+              <span className={`pille ${{ gespeichert: 'gut', fehler: 'schlecht' }[state.speicherstand] || ''}`}>{SPEICHERSTAND[state.speicherstand]}</span>
             )}
           </span>
         )}
         <div className="appbar-actions">
           {!nurLesen && (
             <>
-              <button type="button" className="btn" onClick={() => setState({ projekteOffen: true })}>
+              <button type="button" className="knopf klein" onClick={() => setState({ projekteOffen: true })}>
                 Projekte
               </button>
-              <button type="button" className="btn" onClick={() => (state.serverProjekt ? jetztSpeichern().catch(() => {}) : setState({ projekteOffen: true }))}>
+              <button type="button" className="knopf klein" onClick={() => (state.serverProjekt ? jetztSpeichern().catch(() => {}) : setState({ projekteOffen: true }))}>
                 Speichern
               </button>
-              <button type="button" className="btn" onClick={() => setState({ teilenOffen: true })}>
+              <button type="button" className="knopf klein" onClick={() => setState({ teilenOffen: true })}>
                 {desktop ? 'Exportieren' : 'Teilen'}
               </button>
-              <button type="button" className="btn" onClick={() => setState({ pdfOffen: true })} title="Maßstäblicher Plan mit Plankopf (⌘P)">
+              <button type="button" className="knopf klein" onClick={() => setState({ pdfOffen: true })} title="Maßstäblicher Plan mit Plankopf (⌘P)">
                 PDF
               </button>
               <span className="divider" />
-              <button type="button" className="btn" onClick={openFile} title="Datei öffnen, ohne sie zu speichern">
+              <button type="button" className="knopf klein" onClick={openFile} title="Datei öffnen, ohne sie zu speichern">
                 Öffnen
               </button>
-              <button type="button" className="btn" onClick={() => exportJSON(state.project)} title="Als .planr-Datei sichern">
+              <button type="button" className="knopf klein" onClick={() => exportJSON(state.project)} title="Als .planr-Datei sichern">
                 Sichern
               </button>
             </>
           )}
           <span className="divider" />
-          <button type="button" className="btn" onClick={() => exportPNG(state.project, levelIndex, state.settings)}>
+          <button type="button" className="knopf klein" onClick={() => exportPNG(state.project, levelIndex, state.settings)}>
             PNG
           </button>
-          <button type="button" className="btn" onClick={() => exportSVG(state.project, state.project.levels[levelIndex], state.settings)}>
+          <button type="button" className="knopf klein" onClick={() => exportSVG(state.project, state.project.levels[levelIndex], state.settings)}>
             SVG
           </button>
           {state.auth?.konto && (

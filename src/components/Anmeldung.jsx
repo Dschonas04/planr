@@ -56,13 +56,13 @@ export default function Anmeldung() {
         </div>
         <h1>{titel}</h1>
         {einrichtung && (
-          <p className="anmeldung-hinweis">
+          <p className="leise-text">
             Noch gibt es kein Konto. Das erste wird Administrator; weitere legst du danach unter
             „Konto → Verwaltung“ an.
           </p>
         )}
 
-        <label>
+        <label className="feld">
           E-Mail-Adresse
           <input
             type="email"
@@ -74,7 +74,7 @@ export default function Anmeldung() {
           />
         </label>
         {registrieren && (
-          <label>
+          <label className="feld">
             Anzeigename
             <input
               type="text"
@@ -86,7 +86,7 @@ export default function Anmeldung() {
             />
           </label>
         )}
-        <label>
+        <label className="feld">
           Passwort
           <input
             type="password"
@@ -96,16 +96,16 @@ export default function Anmeldung() {
             value={passwort}
             onChange={(e) => setPasswort(e.target.value)}
           />
-          {registrieren && <small>Mindestens 10 Zeichen.</small>}
+          {registrieren && <span className="feld-hilfe">Mindestens 10 Zeichen.</span>}
         </label>
 
         {fehler && (
-          <p className="anmeldung-fehler" role="alert">
+          <p className="fehler" role="alert">
             {fehler}
           </p>
         )}
 
-        <button type="submit" className="knopf-primaer" disabled={busy}>
+        <button type="submit" className="knopf primaer" disabled={busy}>
           {busy ? 'Einen Moment …' : einrichtung ? 'Einrichten' : registrieren ? 'Konto anlegen' : 'Anmelden'}
         </button>
 
@@ -114,7 +114,7 @@ export default function Anmeldung() {
             <div className="anmeldung-trenner">
               <span>oder</span>
             </div>
-            <a className="knopf-primaer knopf-sso" href="/sso/anmelden">
+            <a className="knopf" href="/sso/anmelden">
               Mit SSO anmelden
             </a>
           </>
@@ -123,7 +123,7 @@ export default function Anmeldung() {
         {!einrichtung && auth?.registrierung && (
           <button
             type="button"
-            className="knopf-link"
+            className="knopf leise"
             onClick={() => {
               setModus(registrieren ? 'anmelden' : 'registrieren');
               setFehler('');
@@ -133,7 +133,7 @@ export default function Anmeldung() {
           </button>
         )}
         {!einrichtung && !auth?.registrierung && !registrieren && (
-          <p className="anmeldung-klein">Kein Konto? Wende dich an die Verwaltung deiner Planr-Instanz.</p>
+          <p className="leise-text anmeldung-klein">Kein Konto? Wende dich an die Verwaltung deiner Planr-Instanz.</p>
         )}
       </form>
       <FussLinks fest />
