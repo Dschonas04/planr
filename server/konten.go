@@ -131,11 +131,7 @@ func (k *Konten) kontenDatei() string   { return filepath.Join(k.dir, "konten.js
 func (k *Konten) sitzungsDatei() string { return filepath.Join(k.dir, "sitzungen.json") }
 
 func writePrivate(path string, data []byte) error {
-	tmp := path + ".tmp"
-	if err := os.WriteFile(tmp, data, 0o600); err != nil {
-		return err
-	}
-	return os.Rename(tmp, path)
+	return schreibeUeberTemp(path, data, 0o600)
 }
 
 // Der Aufrufer haelt k.mu.

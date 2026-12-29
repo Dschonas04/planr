@@ -16,7 +16,6 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
-	"fmt"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -85,12 +84,43 @@ func (s *Store) projectFile(id string) string {
 	return filepath.Join(s.dir, "projects", unsafeID.ReplaceAllString(id, "")+".json")
 }
 
+// writeAtomic schreibt ueber eine eigene temporaere Datei im selben
+// Verzeichnis. Der Name ist je Aufruf eindeutig: frueher hing er nur an der
+// Prozessnummer, und zwei gleichzeitige Speichervorgaenge desselben Projekts
+// (zwei offene Tabs) schrieben in dieselbe Datei und konnten einen
+// zerstueckelten Grundriss hinterlassen.
 func writeAtomic(path string, data []byte) error {
-	tmp := fmt.Sprintf("%s.%d.tmp", path, os.Getpid())
-	if err := os.WriteFile(tmp, data, 0o644); err != nil {
+	return schreibeUeberTemp(path, data, 0o644)
+}
+
+func schreibeUeberTemp(path string, data []byte, rechte os.FileMode) error {
+	f, err := os.CreateTemp(filepath.Dir(path), filepath.Base(path)+".*.tmp")
+	if err != nil {
 		return err
 	}
-	return os.Rename(tmp, path)
+	tmp := f.Name()
+	ok := false
+	defer func() {
+		if !ok {
+			os.Remove(tmp)
+		}
+	}()
+	if _, err := f.Write(data); err != nil {
+		f.Close()
+		return err
+	}
+	if err := f.Chmod(rechte); err != nil {
+		f.Close()
+		return err
+	}
+	if err := f.Close(); err != nil {
+		return err
+	}
+	if err := os.Rename(tmp, path); err != nil {
+		return err
+	}
+	ok = true
+	return nil
 }
 
 func token(n int) string {
